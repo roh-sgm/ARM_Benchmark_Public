@@ -152,22 +152,6 @@ Original paper results are kept in the dataset exactly as published — they wil
 ![M2 x86 vs ARM Comparison](images/exe_comparison_SGM005.png)
 *(Apple M2 SGM005 (Mac Mini) — USG-Transport 1.8: x86 ifort via Rosetta 2 (Test8, manual) vs ARM64 gfortran native (Test23, automated). **Note:** mixed methodology — x86 is from the original paper manual workflow. ARM native delivers a **1.11× speedup (10% shorter mean runtime)**. Like the M1, the M2 shows a steep linear slope under load (4.8 min at 1 agent → 21.0 min at 16 agents), reflecting the thermal constraints of the 8-core Mac Mini form factor compared to the higher-core-count MacBook Pro chips.)*
 
-## Cross-Platform Comparison: Apple M4 / M5 (ARM native) vs AMD Ryzen AI 9 HX 370
-
-Test24 adds a modern x86 laptop-class chip — an **AMD Ryzen AI 9 HX 370 (12 cores, 64 GB RAM, Windows 11)**, contributed by Jim Rumbaugh — run with the Windows x86 binary (`USGs_1.exe`) and the automated `run_benchmark_suite.ps1` script. The plot below compares it against the Apple M4 and M5 running the native ARM64 binary, also with the automated script.
-
-| Metric | AMD Ryzen AI 9 HX 370 (x86) | Apple M4 (ARM native) | Apple M5 (ARM native) |
-|---|---|---|---|
-| Mean runtime (1–16 agents) | 13.19 min | 7.79 min | 6.66 min |
-| Single-agent runtime | 4.67 min | 3.60 min | 3.48 min |
-| 16-agent runtime | 24.31 min | 13.66 min | 11.37 min |
-| Speedup vs AMD (mean) | — | **1.69× (−41%)** | **1.98× (−50%)** |
-
-Single-agent performance is close (the Ryzen is within ~30% of the M-series), but the Ryzen's runtime climbs steeply past 8 agents, roughly 5× from 1 to 16 agents, versus about 3–4× for the M4/M5. This matches the thermal-degradation pattern the paper describes for x86 chips under sustained parallel load.
-
-![M4 / M5 ARM vs AMD Ryzen AI 9 HX 370](images/runtime_comparison_M4_M5_RyzenAI.png)
-*(AMD Ryzen AI 9 HX 370 ESI_RYZENAI (Test24, x86 ifort, Win11) vs Apple M4 SGM035 (Test19, ARM64 gfortran) vs Apple M5 WorkM5 (Test17, ARM64 gfortran). All three runs used the automated benchmark script. Note that this compares different binaries and compilers (ifort on Windows vs gfortran on macOS) as well as different hardware.)*
-
 ## Key Findings & Visualization
 The benchmark results reveal a significant efficiency paradox between consumer ARM chips and high-end x86 workstations.
 
@@ -188,7 +172,6 @@ Statistical breakdown (min, mean, max, std dev) for all tested configurations, r
 ### Summary
 * **Thermal Stability:** ARM-based chips maintained nearly flat runtime slopes under load, whereas x86 chips often exhibited steep linear degradation due to thermal throttling.
 * **Cost Efficiency:** A consumer-grade **M4 Mac Mini** (\~$600) achieved parity with a 64-core **AMD Threadripper 3990X** (\~$4,000+) in parallel throughput tests (avg runtimes: 8.94 min vs 8.93 min).
-* **Modern x86 laptop silicon:** the AMD Ryzen AI 9 HX 370 (Test24) averages 13.19 min. That is about 1.7× slower than the M4 and 2× slower than the M5 running the native ARM binary, and its runtimes rise steeply above 8 agents.
 * **Native ARM binary:** switching from x86 ifort (Rosetta 2) to the native ARM64 gfortran binary on the M5 delivers a further **1.23× speedup** (mean runtime 19% shorter). See the new finding section above.
 
 ## Contributing
