@@ -152,10 +152,24 @@ Original paper results are kept in the dataset exactly as published — they wil
 ![M2 x86 vs ARM Comparison](images/exe_comparison_SGM005.png)
 *(Apple M2 SGM005 (Mac Mini) — USG-Transport 1.8: x86 ifort via Rosetta 2 (Test8, manual) vs ARM64 gfortran native (Test23, automated). **Note:** mixed methodology — x86 is from the original paper manual workflow. ARM native delivers a **1.11× speedup (10% shorter mean runtime)**. Like the M1, the M2 shows a steep linear slope under load (4.8 min at 1 agent → 21.0 min at 16 agents), reflecting the thermal constraints of the 8-core Mac Mini form factor compared to the higher-core-count MacBook Pro chips.)*
 
+![M6 x86 vs ARM Comparison](images/exe_comparison_SGM037.png)
+*(Apple M6 SGM037 (Mac Mini, 12c) — USG-Transport 1.8: x86 ifort via Rosetta 2 (Test26, automated) vs ARM64 gfortran native (Test25, automated). Both runs used `run_benchmark_suite.sh` back to back in the same session — a properly paired comparison. ARM native delivers a **1.18× speedup (15% shorter mean runtime)**: 1.27× at 1 agent, narrowing to 1.12× at 16 agents under sustained load.)*
+
+## Newest Result: Apple M6 Mac Mini Is the Fastest Machine in the Dataset
+
+The Apple M6 Mac Mini (SGM037, 12 cores, 16 GB) ranks **#1 of 26 tests** with the native ARM64 binary: **5.78 min** mean runtime over 1–16 agents, ahead of the M3 Max MacBook Pro (6.45 min), the M5 MacBook Pro (6.66 min) and the 64-core AMD Threadripper 3990X (8.93 min).
+
+* **Mac Mini generations:** at 16 agents the slowest run drops from 25.5 min (M1) to 21.0 min (M2), 13.7 min (M4) and **9.8 min (M6)** — 2.6× faster than the M1 Mac Mini (2.4× on mean runtime).
+* **Even under Rosetta 2:** with the x86 ifort binary the M6 averages 6.80 min (#5 overall), faster than every Intel and AMD machine in the dataset.
+* **Single agent:** 2.96 min, the shortest single-run time recorded so far.
+
+![Apple M6 highlight](images/runtime_M6_highlight.png)
+*(Left: Mac Mini generations with the native ARM64 binary, against the M3 Max MacBook Pro and the Threadripper 3990X. Right: mean runtime for all 26 tests, M6 highlighted. Several Intel/AMD and Apple x86 results come from the original manual workflow — see the methodology note above.)*
+
 ## Key Findings & Visualization
 The benchmark results reveal a significant efficiency paradox between consumer ARM chips and high-end x86 workstations.
 
-> **Note:** all results in the published article used the x86 ifort binary (via Rosetta 2 on Apple Silicon). The figures below reflect the current state of the dataset, which now runs through Test24: native ARM64 re-runs of the Apple machines (Tests 17–23) and the AMD Ryzen AI 9 HX 370 (Test24).
+> **Note:** all results in the published article used the x86 ifort binary (via Rosetta 2 on Apple Silicon). The figures below reflect the current state of the dataset, which now runs through Test26: native ARM64 re-runs of the Apple machines (Tests 17–23), the AMD Ryzen AI 9 HX 370 (Test24) and the Apple M6 Mac Mini, ARM native and x86 via Rosetta 2 (Tests 25–26).
 
 ### Runtime Heatmap
 Runtime performance (in minutes) across all hardware configurations. Green = faster; red = slower. Note how the "thermal throttling" degradation slope appears much earlier on x86 chips than on Apple Silicon.
@@ -173,6 +187,7 @@ Statistical breakdown (min, mean, max, std dev) for all tested configurations, r
 * **Thermal Stability:** ARM-based chips maintained nearly flat runtime slopes under load, whereas x86 chips often exhibited steep linear degradation due to thermal throttling.
 * **Cost Efficiency:** A consumer-grade **M4 Mac Mini** (\~$600) achieved parity with a 64-core **AMD Threadripper 3990X** (\~$4,000+) in parallel throughput tests (avg runtimes: 8.94 min vs 8.93 min).
 * **Native ARM binary:** switching from x86 ifort (Rosetta 2) to the native ARM64 gfortran binary on the M5 delivers a further **1.23× speedup** (mean runtime 19% shorter). See the new finding section above.
+* **Apple M6:** the M6 Mac Mini is the fastest configuration tested so far (5.78 min mean, ARM native) and 2.4× faster than the M1 Mac Mini on mean runtime.
 
 ## Contributing
 We encourage the community to contribute their own results to expand this industry database. Run the automated benchmark script for your platform, then submit the output CSV via a **GitHub Issue** or **Pull Request** (see *Submitting Your Results* above). You do not need to edit the master spreadsheet — the maintainer handles integration.
